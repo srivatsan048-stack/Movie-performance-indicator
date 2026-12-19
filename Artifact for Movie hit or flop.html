@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kollywood Oracle – Tamil Movie Hit or Flop Predictor</title>
+<meta name="claude:search" content="Dark red and black movie-streaming style dashboard that predicts whether a Tamil film will be a hit or a flop using a logistic regression model. Pick a lead star, adjust director record, buzz, music, script, budget, release window and competition, and see probability, verdict and score drivers. Includes top Tamil films presets with shadow poster backgrounds. Illustrative model.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#131418;--side:#18191e;--card:#1f2026;--card2:#2a2b33;--red:#e0353a;--mut:#8b8d98;--txt:#f2f3f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 70% 20%,rgba(224,53,58,.16),transparent 55%),radial-gradient(circle at 10% 90%,rgba(60,90,200,.14),transparent 50%)}
+.ghost{position:absolute;width:220px;height:320px;border-radius:14px;opacity:.38;overflow:hidden;filter:blur(1.5px);box-shadow:0 0 40px #000}
+.ghost b{position:absolute;top:32%;left:0;right:0;text-align:center;font-size:30px;font-weight:900;letter-spacing:4px;padding:0 8px;color:var(--a);text-transform:uppercase}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:190px minmax(0,1fr) 250px;gap:16px;max-width:1380px;margin:0 auto;padding:14px}
+.panel{background:rgba(24,25,30,.86);backdrop-filter:blur(8px);border-radius:18px}
+.side{padding:18px 14px;align-self:start;position:sticky;top:14px}
+.logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center}.logo i:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.side h6{margin:16px 0 8px;font-size:10px;color:var(--mut);letter-spacing:1px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;color:var(--mut);cursor:pointer;border:0;background:none;width:100%;font:inherit;text-align:left;position:relative}
+.nav.on{color:#fff}.nav.on:after{content:"";position:absolute;right:-14px;top:8px;bottom:8px;width:3px;background:var(--red);border-radius:2px}
+.nav.on svg{stroke:var(--red)}
+.nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+main{min-width:0}
+.tabs{display:flex;gap:22px;padding:8px 6px 12px;font-weight:600;color:var(--mut)}
+.tabs span{cursor:pointer}.tabs .on{color:#fff}
+.hero{position:relative;border-radius:20px;overflow:hidden;min-height:250px;padding:24px;background:radial-gradient(circle at 80% 30%,#c4252b,#7d1217 55%,#3a0709);display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.gt{position:absolute;right:-8px;bottom:-26px;font-size:140px;font-weight:900;color:rgba(0,0,0,.25);letter-spacing:-4px;line-height:1;white-space:nowrap;pointer-events:none;text-transform:uppercase}
+.hero>*{position:relative}.hero>.gt{position:absolute}
+.chip{align-self:flex-start;background:rgba(0,0,0,.4);padding:5px 12px;border-radius:20px;font-size:12px}
+.hero input.t{background:none;border:0;color:#fff;font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:1px;text-transform:uppercase;width:min(100%,520px);outline:0;padding:0}
+.sub{font-size:11px;letter-spacing:1px;color:#ffd9da;text-transform:uppercase}
+.verdict{display:flex;align-items:center;gap:14px;margin:6px 0}
+.ring{width:84px;height:84px;position:relative;flex:none}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.vt{font-size:26px;font-weight:800;letter-spacing:2px}
+.btns{display:flex;gap:8px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 20px;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+.btn.g{background:rgba(255,255,255,.18);padding:9px 14px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 10px;font-weight:700;font-size:15px}
+.sec small{color:var(--mut);font-weight:400;font-size:12px}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.artist{flex:none;width:128px;border-radius:14px;background:linear-gradient(170deg,#3a3b44,#14151a);padding:0;overflow:hidden;cursor:pointer;border:2px solid transparent;color:#fff;text-align:center;font:inherit}
+.artist.on{border-color:var(--red);box-shadow:0 0 18px rgba(224,53,58,.45)}
+.av{height:92px;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;background:radial-gradient(circle at 50% 35%,#c4252b,#3a0709)}
+.artist .nm{font-weight:700;font-size:12px;padding:4px 4px 0}.artist .st{color:#f5b301;font-size:11px;padding:2px 0 8px;letter-spacing:1px}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;padding:16px}
+.ctl label{display:block;font-size:12px;color:var(--mut)}
+.ctl label span{float:right;color:#fff;font-weight:700}
+.ctl input[type=range]{width:100%;accent-color:var(--red);margin:6px 0 0}
+.ctl select{width:100%;margin-top:5px;background:var(--card2);color:#fff;border:0;border-radius:8px;padding:8px;font:inherit}
+.sw{display:flex;align-items:center;gap:8px;margin-top:8px;color:#fff;font-size:13px}.sw input{accent-color:var(--red);width:16px;height:16px}
+.card{background:rgba(31,32,38,.88);border-radius:16px}
+.right{display:flex;flex-direction:column;gap:14px;align-self:start}
+.right .panel{padding:14px}
+.right h4{margin:2px 0 10px;font-size:14px}
+.drv{margin:8px 0;font-size:12px}.drv .l{display:flex;justify-content:space-between;color:#cfd1d8}
+.drv .bar{height:6px;background:var(--card2);border-radius:4px;position:relative;margin-top:4px}
+.drv .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.fl{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;cursor:pointer;margin-bottom:4px;border:0;background:none;color:#fff;width:100%;text-align:left;font:inherit}
+.fl:hover{background:var(--card2)}
+.th{width:38px;height:52px;border-radius:6px;background:linear-gradient(170deg,#4a2a2d,#0b0b0e);display:grid;place-items:center;font-size:10px;font-weight:800;color:#ffffff66;flex:none}
+.fl div{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.pb{font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px;background:#000a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pc{border-radius:14px;height:210px;position:relative;overflow:hidden;background:linear-gradient(170deg,#3a2a2d,#0a0a0d);cursor:pointer;border:0;color:#fff;text-align:left;font:inherit;padding:0}
+.pc:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}.pc:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--a) 40%,transparent),transparent 62%)}.pc .pt{position:absolute;top:24%;left:0;right:0;text-align:center;font-size:21px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--a);text-shadow:0 2px 14px #000;z-index:2;padding:0 8px;line-height:1.15}.pc .in{z-index:2}
+.pc .in{position:absolute;inset:auto 0 0 0;padding:10px;background:linear-gradient(transparent,#000d)}
+.pc b{display:block;font-size:14px}.pc small{color:#bbb}
+.how{padding:18px;line-height:1.6}.how table{width:100%;border-collapse:collapse;margin:10px 0}.how td,.how th{padding:6px 8px;border-bottom:1px solid var(--card2);text-align:left}.how code{background:var(--card2);padding:2px 6px;border-radius:5px}
+.hide{display:none}
+footer{grid-column:1/-1;text-align:center;color:var(--mut);font-size:12px;padding:4px 0 10px}
+@media(max-width:1060px){.app{grid-template-columns:150px minmax(0,1fr)}.right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.right .panel{flex:1;min-width:260px}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px}.side h6,.nav.gen{display:none}.logo{margin:0 10px 0 0}.nav{width:auto}.nav.on:after{display:none}.ctl{grid-template-columns:1fr}.gt{font-size:80px}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="app">
+<aside class="panel side">
+<div class="logo"><i></i>Kollywood Oracle</div>
+<h6>MENU</h6>
+<button class="nav on" data-t="predict"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Predictor</button>
+<button class="nav" data-t="films"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16"/></svg>Top Films</button>
+<button class="nav" data-t="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>How it works</button>
+<h6 class="gen">GENERAL</h6>
+<button class="nav gen" id="reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M4 4v5h5"/></svg>Reset</button>
+</aside>
+<main>
+<div class="tabs"><span data-t="predict" class="on">Predictor</span><span data-t="films">Top Films</span><span data-t="how">How it works</span></div>
+<div id="predict">
+<section class="hero"><div class="gt" id="gt"></div>
+<div class="chip">Chance of success at the box office</div>
+<input class="t" id="title" maxlength="28" aria-label="Movie title">
+<div class="sub" id="sub"></div>
+<div class="verdict"><div class="ring"><svg viewBox="0 0 100 100" width="84" height="84"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg><b id="pct"></b></div><div class="vt" id="vt"></div></div>
+<div class="btns"><button class="btn" id="rand">Surprise me</button><button class="btn g" id="reset2" title="Reset">↺</button></div>
+</section>
+<div class="sec">Choose the lead star <small>star power is an illustrative score</small></div>
+<div class="row" id="stars"></div>
+<div class="sec">Movie factors</div>
+<div class="card ctl" id="ctl"></div>
+</div>
+<div id="films" class="hide"><div class="sec">Top Tamil films <small>tap one to load its profile into the predictor</small></div><div class="grid" id="grid"></div></div>
+<div id="how" class="hide card how"><h3 style="margin-top:0">How the prediction works</h3>
+<p>This is a <b>logistic regression</b> model: it adds up weighted factors into a score <code>z</code>, then squashes it into a probability with the sigmoid <code>p = 1 / (1 + e<sup>−z</sup>)</code>. Above 65% is called a hit, above 85% a blockbuster, below 40% a flop.</p>
+<table id="wt"></table>
+<p><b>Important:</b> the weights are hand-set for demonstration, not trained on real box-office data, and the film profiles are rough illustrative estimates. Use it to explore how factors interact, not to judge or bet on real films.</p></div>
+</main>
+<aside class="right">
+<div class="panel"><h4>Score drivers <small style="color:var(--mut);font-weight:400">vs an average film</small></h4><div id="drv"></div></div>
+<div class="panel"><h4>Popular Tamil films</h4><div id="top"></div><button class="btn" style="width:100%;margin-top:6px" data-t="films">See More</button></div>
+</aside>
+<footer>Illustrative model · not trained on real box-office data · film names are used only as reference examples</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const F=[{k:"star",n:"Star power",w:1.6,min:1,max:10,step:.5},{k:"dir",n:"Director track record",w:1.1,min:1,max:10,step:.5},{k:"buzz",n:"Trailer & buzz",w:1.9,min:1,max:10,step:.5},{k:"music",n:"Songs & music",w:.8,min:1,max:10,step:.5},{k:"script",n:"Story & script",w:2.4,min:1,max:10,step:.5},{k:"budget",n:"Budget (₹ Cr)",w:-1.2,min:5,max:400,step:5}];
+const WIN={Pongal:.7,Diwali:.6,Summer:.3,Regular:0,"Off-season":-.3},GEN={Action:.2,"Mass masala":.3,Thriller:.2,Drama:0,Comedy:.05,Romance:-.1,"Biopic / Sports":-.05},B=-4.2;
+const D={title:"Your Next Movie",star:7,dir:6,buzz:6,music:6,script:6,budget:100,win:"Regular",comp:0,seq:0,gen:"Action"};
+let S={...D};
+const ART=[["Rajinikanth",10],["Vijay",9.5],["Ajith Kumar",9],["Kamal Haasan",8.5],["Suriya",8],["Dhanush",8],["Vijay Sethupathi",7.5],["Sivakarthikeyan",7.5],["Vikram",7.5],["Karthi",7]];
+const T={"Vada Chennai":["#071a22","#14434f","#ff8a3d"],"Kattradhu Thamizh":["#2a1f10","#7a5a2e","#f3dca8"],"Petta":["#2a0507","#a3161d","#ffd24d"],"Jailer":["#2b1205","#7a3a0a","#ffb347"],"Vikram":["#1a0505","#6e0f12","#ff5a4d"],"Leo":["#0d0d12","#3a1b52","#c77dff"],"Kaithi":["#08121a","#1c2f3d","#7fd1ff"],"Master":["#0b1630","#1f3f7a","#ffd166"],"Ponniyin Selvan: I":["#2a1a05","#8a5a12","#ffe08a"],"Enthiran":["#05141f","#0b4f6c","#59e0ff"],"Asuran":["#241405","#6b3b10","#ffcf70"],"Maharaja":["#0f0f12","#3d3d46","#ff9f6b"],"Amaran":["#0a1f12","#1f5a34","#9dff9d"]};
+const bgf=f=>`linear-gradient(160deg,${f.t[0]},${f.t[1]})`;
+const P=[["Vada Chennai",2018,"Dhanush",[8,9,7,8,9,30,"Regular",1,0,"Action"]],["Kattradhu Thamizh",2007,"Jiiva",[5.5,8,4,8,9,6,"Regular",1,0,"Drama"]],["Petta",2019,"Rajinikanth",[10,8,8.5,8.5,6,160,"Pongal",1,0,"Mass masala"]],["Jailer",2023,"Rajinikanth",[10,8,9,9,7,200,"Regular",1,0,"Mass masala"]],["Vikram",2022,"Kamal Haasan",[8.5,9.5,9,8,8.5,120,"Summer",1,0,"Action"]],["Leo",2023,"Vijay",[9.5,9,9.5,8.5,6.5,300,"Diwali",1,0,"Action"]],["Kaithi",2019,"Karthi",[7,9,6,4,9,25,"Diwali",1,0,"Thriller"]],["Master",2021,"Vijay",[9.5,8.5,8.5,8.5,7,130,"Pongal",0,0,"Action"]],["Ponniyin Selvan: I",2022,"Ensemble",[8,10,9,9,8,250,"Regular",1,0,"Drama"]],["Enthiran",2010,"Rajinikanth",[10,10,9,9,7.5,150,"Regular",0,0,"Mass masala"]],["Asuran",2019,"Dhanush",[8,8,6,7,9,50,"Regular",1,0,"Drama"]],["Maharaja",2024,"Vijay Sethupathi",[7.5,6.5,6,5,9.5,20,"Summer",0,0,"Thriller"]],["Amaran",2024,"Sivakarthikeyan",[7.5,6.5,8,8,8.5,100,"Diwali",1,0,"Biopic / Sports"]]].map(([n,y,h,a])=>({n,y,h,t:T[n],s:{title:n,star:a[0],dir:a[1],buzz:a[2],music:a[3],script:a[4],budget:a[5],win:a[6],comp:a[7],seq:a[8],gen:a[9]}}));
+const sc=(f,v)=>(v-f.min)/(f.max-f.min);
+const parts=s=>[...F.map(f=>({n:f.n,c:f.w*(sc(f,s[f.k])-.5)})),{n:"Release window",c:WIN[s.win]},{n:"Competition",c:-.45*s.comp},{n:"Sequel / franchise",c:.5*s.seq},{n:"Genre",c:GEN[s.gen]}];
+const prob=s=>{const z=B+F.reduce((a,f)=>a+f.w*sc(f,s[f.k]),0)+WIN[s.win]-.45*s.comp+.5*s.seq+GEN[s.gen];return 1/(1+Math.exp(-z))};
+const ver=p=>p>=.85?["BLOCKBUSTER","#34d399"]:p>=.65?["HIT","#4ade80"]:p>=.4?["AVERAGE","#fbbf24"]:["FLOP","#ff6b6b"];
+P.forEach(f=>f.p=prob(f.s));
+// background shadows
+const pos=[[2,6,-8],[18,12,6],[36,2,-5],[54,14,9],[70,4,-7],[86,16,5],[8,56,7],[30,62,-6],[52,58,8],[74,60,-9]];
+$("bg").innerHTML=P.slice(0,10).map((f,i)=>`<div class="ghost" style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${pos[i][2]}deg);background:${bgf(f)};--a:${f.t[2]}"><b>${f.n}</b></div>`).join("");
+// controls
+$("ctl").innerHTML=F.map(f=>`<div><label>${f.n}<span id="v_${f.k}"></span></label><input type="range" id="r_${f.k}" min="${f.min}" max="${f.max}" step="${f.step}"></div>`).join("")+
+`<div><label>Release window</label><select id="r_win">${Object.keys(WIN).map(k=>`<option>${k}</option>`).join("")}</select></div>
+<div><label>Genre</label><select id="r_gen">${Object.keys(GEN).map(k=>`<option>${k}</option>`).join("")}</select></div>
+<div><label>Big releases at the same time</label><select id="r_comp"><option value="0">None</option><option value="1">1 big release</option><option value="2">2 big releases</option><option value="3">3 or more</option></select></div>
+<div><label>Franchise</label><div class="sw"><input type="checkbox" id="r_seq"><span>Sequel / part of a franchise</span></div></div>`;
+[...F.map(f=>"r_"+f.k),"r_win","r_gen","r_comp","r_seq"].forEach(id=>$(id).addEventListener("input",()=>{const k=id.slice(2),e=$(id);S[k]=e.type==="checkbox"?+e.checked:(["win","gen"].includes(k)?e.value:+e.value);upd()}));
+$("title").oninput=e=>{S.title=e.target.value;upd(1)};
+$("stars").innerHTML=ART.map(([n,p],i)=>`<button class="artist" data-p="${p}"><div class="av">${n.split(" ").map(w=>w[0]).slice(0,2).join("")}</div><div class="nm">${n}</div><div class="st">${"★".repeat(Math.round(p/2))}${"☆".repeat(5-Math.round(p/2))}</div></button>`).join("");
+document.querySelectorAll(".artist").forEach(b=>b.onclick=()=>{S.star=+b.dataset.p;sync();upd()});
+$("top").innerHTML=P.slice(0,6).map((f,i)=>`<button class="fl" data-i="${i}"><span class="th" style="background:${bgf(f)};color:${f.t[2]}">${f.n.slice(0,2).toUpperCase()}</span><div>${f.n}<small>${f.h} · ${f.y}</small></div><span class="pb" style="color:${ver(f.p)[1]}">${Math.round(f.p*100)}%</span></button>`).join("");
+$("grid").innerHTML=P.map((f,i)=>`<button class="pc" data-i="${i}" style="background:${bgf(f)};--a:${f.t[2]}"><div class="pt">${f.n}</div><div class="in"><b>${f.n}</b><small>${f.h} · ${f.y}</small><div class="pb" style="display:inline-block;margin-top:5px;color:${ver(f.p)[1]}">${Math.round(f.p*100)}% · ${ver(f.p)[0]}</div></div></button>`).join("");
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{S={...P[+b.dataset.i].s};sync();upd();tab("predict")});
+$("wt").innerHTML="<tr><th>Factor</th><th>Weight</th></tr>"+F.map(f=>`<tr><td>${f.n}</td><td>${f.w>0?"+":""}${f.w}</td></tr>`).join("")+"<tr><td>Release window</td><td>−0.3 to +0.7</td></tr><tr><td>Each big competing release</td><td>−0.45</td></tr><tr><td>Sequel / franchise</td><td>+0.5</td></tr><tr><td>Genre</td><td>−0.1 to +0.3</td></tr><tr><td>Bias</td><td>"+B+"</td></tr>";
+function tab(t){["predict","films","how"].forEach(x=>$(x).classList.toggle("hide",x!==t));document.querySelectorAll("[data-t]").forEach(e=>e.classList.toggle("on",e.dataset.t===t&&!e.classList.contains("btn")))}
+document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>tab(e.dataset.t));
+function sync(){$("title").value=S.title;F.forEach(f=>$("r_"+f.k).value=S[f.k]);$("r_win").value=S.win;$("r_gen").value=S.gen;$("r_comp").value=S.comp;$("r_seq").checked=!!S.seq}
+function upd(skipTitle){
+F.forEach(f=>$("v_"+f.k).textContent=f.k==="budget"?"₹ "+S.budget+" Cr":S[f.k]+" / 10");
+$("gt").textContent=S.title.split(" ")[0]||"";
+const p=prob(S),[v,c]=ver(p),C=2*Math.PI*42;
+$("arc").setAttribute("stroke-dasharray",`${p*C} ${C}`);$("arc").setAttribute("stroke",c);
+$("pct").textContent=Math.round(p*100)+"%";$("vt").textContent=v;$("vt").style.color=c;
+$("sub").textContent=`${S.gen} · ${S.win} release · ₹${S.budget} Cr budget${S.seq?" · Franchise":""}`;
+document.querySelectorAll(".artist").forEach(b=>b.classList.toggle("on",+b.dataset.p===S.star));
+const ps=parts(S).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,7),mx=Math.max(...ps.map(x=>Math.abs(x.c)),.5);
+$("drv").innerHTML=ps.map(x=>{const w=Math.abs(x.c)/mx*50;return `<div class="drv"><div class="l"><span>${x.n}</span><b style="color:${x.c>=0?"#4ade80":"#ff6b6b"}">${x.c>=0?"+":""}${x.c.toFixed(2)}</b></div><div class="bar"><i style="${x.c>=0?"left:50%":"right:50%"};width:${w}%;background:${x.c>=0?"#4ade80":"#ff6b6b"}"></i></div></div>`}).join("")}
+function rst(){S={...D};sync();upd()}
+$("reset").onclick=$("reset2").onclick=rst;
+$("rand").onclick=()=>{const r=(a,b,s)=>Math.round((a+Math.random()*(b-a))/s)*s,ks=Object.keys(WIN),gs=Object.keys(GEN);S={title:S.title,star:ART[Math.floor(Math.random()*ART.length)][1],dir:r(3,10,.5),buzz:r(3,10,.5),music:r(3,10,.5),script:r(3,10,.5),budget:r(10,350,5),win:ks[Math.floor(Math.random()*5)],comp:Math.floor(Math.random()*4),seq:+(Math.random()>.7),gen:gs[Math.floor(Math.random()*gs.length)]};sync();upd()};
+sync();upd();
+</script>
+</body>
+</html>
